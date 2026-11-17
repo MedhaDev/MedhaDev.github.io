@@ -37,26 +37,25 @@
   </div>
 
   <div class="cs-overview">
-    <h2>Building the data pipeline for a 25-year prevention study.</h2>
+    <h2>Building a data pipeline for one of a long-running prevention study&rsquo;s surveys.</h2>
     <p>The prevention studies at the Edna Bennett Pierce Prevention Research Center go back more than two decades. The data was never designed to be analyzed together: formats, variable names and missing-data codes changed depending on which year or cohort collected them.</p>
-    <p>I built the pipeline that brings all of it into one consistent structure, with checks that catch problems before investigators ever see the data.</p>
+    <p>For one of its surveys, I built the pipeline that brings the data into one consistent structure, with checks that catch problems before investigators ever see it.</p>
   </div>
 
   <div class="cs-stats">
-      <div><span class="cs-stat-num">250K+</span><div class="cs-stat-label">survey records standardized</div></div>
-      <div><span class="cs-stat-num">40%</span><div class="cs-stat-label">faster report turnaround for investigators</div></div>
-      <div><span class="cs-stat-num">25+</span><div class="cs-stat-label">years of study data in one structure</div></div>
+      <div><span class="cs-stat-num">250K+</span><div class="cs-stat-label">records standardized for one survey</div></div>
+      <div><span class="cs-stat-num">~1 week &rarr; 3&ndash;4 days</span><div class="cs-stat-label">report turnaround for investigators (about 40% faster)</div></div>
   </div>
 
   <div class="cs-journey">
     <div class="cs-journey-block">
-      <h3>One structure for 25 years of surveys</h3>
+      <h3>One structure, whatever format the data arrives in</h3>
       <!-- IMAGE: pipeline diagram: survey sources by year and cohort &rarr; validation &rarr; standardized database &rarr; reports -->
-      <p>I designed research database schemas with field-level validation, branching logic and relational constraints, so files arriving in different formats from different years land in the same structure. Missing data is handled by one set of rules applied to every instrument, instead of each survey being patched by hand. So far the pipeline has standardized more than 250,000 survey records.</p>
+      <p>I designed research database schemas with field-level validation, branching logic and relational constraints, so files arriving in different formats land in the same structure. Missing data is handled by one set of rules applied consistently, instead of being patched by hand. For the survey I built it for, that came to more than 250,000 records.</p>
     </div>
     <div class="cs-journey-block">
       <h3>Checks instead of manual cleaning</h3>
-      <p>Validation checks now run automatically across the center&rsquo;s behavioral health studies. Investigators used to wait for data to be cleaned by hand before they could start analysis; now report turnaround is about 40% faster.<!-- TODO: add the before and after, e.g. "from about X days to Y days". --></p>
+      <p>Validation checks now run automatically across the center&rsquo;s behavioral health studies. Investigators used to wait for data to be cleaned by hand before they could start analysis; now reports go out in 3&ndash;4 days instead of about a week.</p>
     </div>
     <div class="cs-journey-block">
       <h3>Keeping up with the research</h3>

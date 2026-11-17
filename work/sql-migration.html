@@ -33,7 +33,7 @@
       <div><span class="cs-meta-label">Role</span><div class="cs-meta-value">Data Analyst</div></div>
       <div><span class="cs-meta-label">Timeline</span><div class="cs-meta-value">2024-2025</div></div>
       <div><span class="cs-meta-label">Partners</span><div class="cs-meta-value">State agency partners (Pennsylvania Department of Drug and Alcohol Programs (DDAP), Pennsylvania Coalition Against Domestic Violence (PCADV))</div></div>
-      <div><span class="cs-meta-label">Tools</span><div class="cs-meta-value">SQL Server, T-SQL, Access, AWS</div></div>
+      <div><span class="cs-meta-label">Tools</span><div class="cs-meta-value">SQL Server, T-SQL, Microsoft Access</div></div>
   </div>
 
   <div class="cs-overview">
@@ -52,20 +52,19 @@
     <div class="cs-journey-block">
       <h3>Designing the schema</h3>
       <!-- IMAGE: before/after diagram: five separate Access databases on the left, one normalized SQL Server schema on the right -->
-      <p>Twenty years of ad hoc data entry leaves quirks: fields that changed meaning over time, exceptions typed in by hand. I designed normalized tables that could hold all of it without flattening those quirks away, then indexed them. Together, the new schema and indexes cut query and processing time by about 30%.<!-- TODO: say how this was measured, e.g. "the median runtime of our N most-used queries fell from Xs to Ys". Only include what you actually measured. --></p>
+      <p>Twenty years of ad hoc data entry leaves quirks: fields that changed meaning over time, exceptions typed in by hand. I designed normalized tables that could hold all of it without flattening those quirks away, then indexed them. Together, the new schema and indexes cut query and processing time by about 30%. I measured it by timing the same regular queries before and after the move, and the reports built on them refreshed faster too.</p>
     </div>
     <div class="cs-journey-block">
       <h3>Checking nothing was lost</h3>
-      <p>Every historical record carried over, and the analyses already built on the old data kept working.<!-- TODO: add how you verified this, e.g. "confirmed with row counts per table and by re-running existing reports on both systems". Only include checks you actually did. --></p>
+      <p>Every historical record carried over, and the analyses already built on the old data kept working. I checked it three ways: row counts matched between the old and new databases, spot-checked records matched field by field, and existing reports gave the same numbers on both.</p>
     </div>
     <div class="cs-journey-block">
       <h3>Writing it down</h3>
       <!-- IMAGE: a short excerpt from a schema dictionary (with any sensitive field names changed) -->
-      <p>A migration isn&rsquo;t finished when the data lands; it&rsquo;s finished when someone else can find things in it. I wrote schema dictionaries, metadata inventories and update logs for all five projects. Before, different analysts assumed different meanings for the same field, and their numbers disagreed. With one shared dictionary, those recurring discrepancies stopped.</p>
+      <p>A migration isn&rsquo;t finished when the data lands; it&rsquo;s finished when someone else can find things in it. I wrote schema dictionaries, metadata inventories and update logs for all five projects. Before, different analysts read the same field in different ways: one treated a blank as zero and another as missing, or a code quietly changed meaning between years. Their numbers disagreed, and nobody could say which was right. With one shared dictionary, those recurring discrepancies stopped.</p>
     </div>
   </div>
 
-  <!-- TODO: "AWS" is listed under Tools but never mentioned in the text. Add one sentence on what it was used for, or remove it from Tools. -->
 
 </div>
 </main>
