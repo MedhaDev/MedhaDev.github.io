@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Longitudinal Study Data Pipeline - Medha Devalraj</title>
 <meta name="theme-color" content="#dfe6ee">
-<link rel="stylesheet" href="../style.css?v=27">
+<link rel="stylesheet" href="../style.css?v=28">
 </head>
 <body class="page-work">
 
@@ -33,7 +33,7 @@
       <div><span class="cs-meta-label">Role</span><div class="cs-meta-value">Research Data Management Specialist</div></div>
       <div><span class="cs-meta-label">Timeline</span><div class="cs-meta-value">2025 &ndash; Present</div></div>
       <div><span class="cs-meta-label">Collaborators</span><div class="cs-meta-value">Research investigators</div></div>
-      <div><span class="cs-meta-label">Tools</span><div class="cs-meta-value">Python, R, SQL, AWS (S3, EC2, RDS), Streamlit</div></div>
+      <div><span class="cs-meta-label">Tools</span><div class="cs-meta-value">Python, R, SQL, REDCap, AWS (S3, EC2, RDS), Streamlit</div></div>
   </div>
 
   <div class="cs-overview">
@@ -47,10 +47,31 @@
       <div><span class="cs-stat-num">~1 week &rarr; 3&ndash;4 days</span><div class="cs-stat-label">report turnaround for investigators (about 40% faster)</div></div>
   </div>
 
+  <section class="whiteboard" aria-label="The project on a whiteboard">
+    <div class="wb-col">
+      <h3>Before</h3>
+      <p>Files in different formats</p>
+      <p>Data cleaned by hand</p>
+      <p>Reports took about a week</p>
+    </div>
+    <svg class="wb-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 12.3Q11.6 11.5 20.2 12.1"></path><path d="M15.3 7.4Q17.8 9.7 20.4 12.1Q17.9 14.3 15 16.6"></path></svg>
+    <div class="wb-col">
+      <h3>What I did</h3>
+      <p>One research database schema</p>
+      <p>Automatic validation checks</p>
+      <p>One rule for missing data</p>
+    </div>
+    <svg class="wb-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 12.3Q11.6 11.5 20.2 12.1"></path><path d="M15.3 7.4Q17.8 9.7 20.4 12.1Q17.9 14.3 15 16.6"></path></svg>
+    <div class="wb-col wb-result">
+      <h3>What changed</h3>
+      <p>250K+ records in one structure</p>
+      <p>Reports in 3&ndash;4 days</p>
+    </div>
+  </section>
+
   <div class="cs-journey">
     <div class="cs-journey-block">
       <h3>One structure, whatever format the data arrives in</h3>
-      <!-- IMAGE: pipeline diagram: survey sources by year and cohort &rarr; validation &rarr; standardized database &rarr; reports -->
       <p>I designed research database schemas with field-level validation, branching logic and relational constraints, so files arriving in different formats land in the same structure. Missing data is handled by one set of rules applied consistently, instead of being patched by hand. For the survey I built it for, that came to more than 250,000 records.</p>
     </div>
     <div class="cs-journey-block">
@@ -59,8 +80,7 @@
     </div>
     <div class="cs-journey-block">
       <h3>Keeping up with the research</h3>
-      <!-- IMAGE: screenshot of the literature dashboard (with sample data if needed) -->
-      <p>I also built AWS-hosted Streamlit dashboards that pull from the Overton and OpenAlex APIs to track more than 10,000 published articles for the team.<!-- TODO: one sentence on what the team uses this for. --></p>
+      <p>I also built AWS-hosted Streamlit dashboards that pull from the Overton and OpenAlex APIs to track more than 10,000 published articles for the team.</p>
     </div>
   </div>
 
