@@ -288,17 +288,47 @@ main .wrap { padding-top: 32px; padding-bottom: 60px; }
   gap: 48px;
   align-items: start;
 }
-/* Homepage photo */
+/* Homepage prints: a small pile of photos; clicking sends the top one to the back */
 .home-photo { margin: 6px 0 0; }
-.home-photo img {
+.home-photo figcaption { margin-top: 18px; font-size: 0.8rem; line-height: 1.6; color: var(--ink-soft); }
+.prints {
+  position: relative;
   display: block;
   width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.prints:focus-visible { outline-offset: 8px; border-radius: 4px; }
+.print {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: auto;
   height: auto;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  border-radius: 14px;
-  box-shadow: 0 12px 30px rgba(26,25,25,0.14);
-  background: rgba(26,25,25,0.06);
+  max-width: 92%;
+  max-height: 92%;
+  border: 7px solid #fbfaf7;
+  border-bottom-width: 20px;
+  border-radius: 2px;
+  background: #fbfaf7;
+  box-shadow: 0 6px 18px rgba(26,25,25,0.18);
+  transform: rotate(var(--r, 0deg)) translate(var(--x, 0), var(--y, 0));
+}
+.print[data-pos="0"] { z-index: 4; --r: -2deg; }
+.print[data-pos="1"] { z-index: 3; --r: 5deg; --x: 3%; }
+.print[data-pos="2"] { z-index: 2; --r: -7deg; --x: -3%; }
+.print[data-pos="3"] { z-index: 1; --r: 2deg; }
+.print[data-pos="out"] { z-index: 4; --r: 12deg; --x: 62%; --y: -6%; }
+@media (prefers-reduced-motion: no-preference) {
+  .print { transition: transform 260ms cubic-bezier(.3,.7,.3,1); }
+}
+@media (hover: hover) {
+  .prints:hover .print[data-pos="0"] { --r: -4deg; --y: -3%; }
+  .prints:hover .print[data-pos="1"] { --r: 8deg; --x: 7%; }
+  .prints:hover .print[data-pos="2"] { --r: -11deg; --x: -7%; }
 }
 /* Phones: one column, with the photo between the intro and the buttons */
 @media (max-width: 760px) {
@@ -908,10 +938,11 @@ body:has(.gallery[open]) { overflow: hidden; }
     padding: 20px 4px;
   }
   .exp-row-head[data-target] { padding-right: 36px; }
-  .exp-logo    { grid-column: 1; grid-row: 1 / span 3; width: 36px; height: 36px; }
+  .exp-logo    { grid-column: 1; grid-row: 1 / span 4; width: 36px; height: 36px; }
   .exp-company { grid-column: 2; grid-row: 1; line-height: 1.35; }
   .exp-year    { grid-column: 2; grid-row: 2; margin-top: 12px; font-size: 0.8rem; }
   .exp-role    { grid-column: 2; grid-row: 3; margin-top: 6px; }
+  .exp-outcome { grid-column: 2; grid-row: 4; margin-top: 8px; }
   .exp-caret   { position: absolute; top: 21px; right: 4px; }
   .exp-detail-inner { padding-left: 54px; }
 }
@@ -950,7 +981,8 @@ body:has(.gallery[open]) { overflow: hidden; }
     align-items: start;
     padding: 18px 4px;
   }
-  .exp-list .exp-logo    { grid-column: 1; grid-row: 1 / span 2; }
+  .exp-list .exp-logo    { grid-column: 1; grid-row: 1 / span 3; }
+  .exp-list .exp-outcome { grid-column: 2; grid-row: 3; margin-top: 8px; }
   .exp-list .exp-company { grid-column: 2; grid-row: 1; line-height: 1.4; }
   .exp-list .exp-year    { grid-column: 3; grid-row: 1; justify-self: end;
                            white-space: nowrap; font-size: 0.85rem; margin-top: 2px; }
@@ -972,3 +1004,44 @@ body:has(.gallery[open]) { overflow: hidden; }
 
 /* ---------- Hand-drawn marks ---------- */
 .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- Outcome line on each job ---------- */
+.exp-outcome { font-family: var(--font-sans); font-weight: 600; font-size: 0.92rem; line-height: 1.45; color: var(--ink); }
+
+/* ---------- Focus on hover ----------
+   The row under the pointer stays sharp while the rest of its list steps back. */
+@media (hover: hover) {
+  .exp-row, .item, .contact-row, .proj-card { transition: opacity 200ms ease-out; }
+  .exp-list:has(.exp-row:hover) .exp-row:not(:hover),
+  .item-list:has(.item:hover) .item:not(:hover),
+  .contact-list:has(.contact-row:hover) .contact-row:not(:hover),
+  .proj-grid:has(.proj-card:hover) .proj-card:not(:hover) { opacity: 0.4; }
+}
+
+/* ---------- Whiteboard: before, what I did, what changed ---------- */
+.whiteboard {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr);
+  gap: 14px;
+  align-items: start;
+  margin: 4px 0 44px;
+}
+.wb-col h3 { font-size: 0.95rem; margin-bottom: 12px; }
+.wb-col p {
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  border: 1.6px solid var(--ink);
+  border-radius: 14px 5px 16px 6px / 6px 15px 5px 14px; /* uneven corners, as if drawn by hand */
+}
+.wb-col p:nth-of-type(even) { border-radius: 5px 16px 6px 14px / 15px 5px 14px 6px; }
+.wb-col p + p { margin-top: 8px; }
+.wb-result p { background: var(--ink); color: #f6f8fa; }
+.wb-arrow { width: 28px; height: 28px; align-self: center; }
+@media (max-width: 720px) {
+  .whiteboard { grid-template-columns: minmax(0,1fr); }
+  .wb-arrow { transform: rotate(90deg); justify-self: center; }
+}
+
+.see-also { margin: 28px 0 0; font-size: 0.92rem; color: var(--ink-soft); }
