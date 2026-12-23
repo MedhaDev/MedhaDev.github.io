@@ -220,7 +220,7 @@ main { flex: 1; }
 }
 main .wrap { padding-top: 32px; padding-bottom: 60px; }
 
-/* ---------- Work / Fun list items ---------- */
+/* ---------- Work / Projects list items ---------- */
 .item-list { border-top: 1px solid var(--line); }
 .item {
   display: block;
@@ -284,34 +284,21 @@ main .wrap { padding-top: 32px; padding-bottom: 60px; }
 .home-hero {
   padding: 64px 0 24px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 250px;
+  grid-template-columns: minmax(0, 1fr) 260px;
   gap: 48px;
   align-items: start;
 }
-/* Homepage pixel scene: a hiker climbs one bar per click. Everything is placed
-   in percentages of the 68 x 62 pixel grid the art was drawn on. */
+/* Homepage portrait: drawn 130 pixels wide and shown at exactly twice that,
+   because any other size makes the dots uneven. */
 .home-photo { margin: 6px 0 0; }
-.home-photo figcaption { margin-top: 14px; font-size: 0.82rem; line-height: 1.5; color: var(--ink-soft); }
-.climb-step { display: block; font-family: var(--font-sans); font-size: 0.95rem; font-weight: 700; color: var(--ink); }
-.climb { position: relative; display: block; width: 100%; aspect-ratio: 68 / 62; padding: 0; border: 0; background: none; cursor: pointer; }
-.climb:focus-visible { outline-offset: 8px; border-radius: 4px; }
-.climb img { position: absolute; image-rendering: pixelated; }
-.climb-bg { inset: 0; width: 100%; height: 100%; }
-.climb-hiker { width: 14.706%; height: 22.581%; left: calc((2 + var(--bar) * 12) / 68 * 100%); top: calc((var(--top) - 14) / 62 * 100%); }
-.climb[data-step="0"] { --bar: 0; --top: 52; }
-.climb[data-step="1"] { --bar: 1; --top: 45; }
-.climb[data-step="2"] { --bar: 2; --top: 38; }
-.climb[data-step="3"] { --bar: 3; --top: 30; }
-.climb[data-step="4"] { --bar: 4; --top: 21; }
-@media (prefers-reduced-motion: no-preference) {
-  .climb-hiker { transition: left 260ms steps(5), top 260ms cubic-bezier(.2,1.7,.5,1); } /* overshoots the bar, then lands */
-}
+.portrait { display: block; width: 260px; height: 256px; max-width: none; image-rendering: pixelated; }
+.home-photo figcaption { margin-top: 12px; font-size: 0.8rem; color: var(--ink-soft); }
 /* Phones: one column, with the photo between the intro and the buttons */
 @media (max-width: 760px) {
   .home-hero { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
   .home-hero-text { display: contents; }
   .home-hero-text > * { margin-bottom: 0; }   /* flex items don't collapse margins */
-  .home-photo { order: 1; width: min(60%, 230px); margin: 28px 0 0; }
+  .home-photo { order: 1; margin: 28px 0 0; }
   .home-buttons { order: 2; }
 }
 .home-headline {
@@ -643,7 +630,7 @@ body:has(.gallery[open]) { overflow: hidden; }
   .about-photo-row { gap: 4px; --row-h: 130px; }
 }
 
-/* ---------- Project cards (Fun page) ----------
+/* ---------- Project cards (Projects page) ----------
    A card sits in a dashed slot; on hover it lifts out of the slot and its
    stack of screenshots spreads. The title link stretches over the whole
    card, while the github/live links sit above it and stay clickable. */
@@ -814,7 +801,7 @@ body:has(.gallery[open]) { overflow: hidden; }
 .availability-note .c-icon { opacity: 0.7; }
 
 
-/* ---------- Work / Fun rows (all screen sizes) ----------
+/* ---------- Work / Projects rows (all screen sizes) ----------
      [mark] [title .......................]
             [year →]
             [org]
@@ -875,7 +862,7 @@ body:has(.gallery[open]) { overflow: hidden; }
    ====================================================================== */
 @media (min-width: 641px) {
 
-  /* Work / Fun rows:
+  /* Work / Projects rows:
        [mark] [Title ..........................] [2024 →]
               [Organization]
               [Description]
@@ -990,3 +977,6 @@ sup { font-size: 0.7em; line-height: 0; }
   .cs-next:hover .item-arrow { color: var(--ink); transform: translateX(3px); }
 }
 @media (max-width: 560px) { .cs-next { flex-wrap: wrap; gap: 4px 12px; } .cs-next span:first-child { flex-basis: 100%; } }
+
+.contact-intro { max-width: 620px; margin: 0 0 20px; font-size: 0.95rem; line-height: 1.75; color: var(--ink-soft); }
+.about-community { margin-top: 72px; }
