@@ -288,47 +288,23 @@ main .wrap { padding-top: 32px; padding-bottom: 60px; }
   gap: 48px;
   align-items: start;
 }
-/* Homepage prints: a small pile of photos; clicking sends the top one to the back */
+/* Homepage pixel scene: a hiker climbs one bar per click. Everything is placed
+   in percentages of the 68 x 62 pixel grid the art was drawn on. */
 .home-photo { margin: 6px 0 0; }
-.home-photo figcaption { margin-top: 18px; font-size: 0.8rem; line-height: 1.6; color: var(--ink-soft); }
-.prints {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-.prints:focus-visible { outline-offset: 8px; border-radius: 4px; }
-.print {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: auto;
-  height: auto;
-  max-width: 92%;
-  max-height: 92%;
-  border: 7px solid #fbfaf7;
-  border-bottom-width: 20px;
-  border-radius: 2px;
-  background: #fbfaf7;
-  box-shadow: 0 6px 18px rgba(26,25,25,0.18);
-  transform: rotate(var(--r, 0deg)) translate(var(--x, 0), var(--y, 0));
-}
-.print[data-pos="0"] { z-index: 4; --r: -2deg; }
-.print[data-pos="1"] { z-index: 3; --r: 5deg; --x: 3%; }
-.print[data-pos="2"] { z-index: 2; --r: -7deg; --x: -3%; }
-.print[data-pos="3"] { z-index: 1; --r: 2deg; }
-.print[data-pos="out"] { z-index: 4; --r: 12deg; --x: 62%; --y: -6%; }
+.home-photo figcaption { margin-top: 14px; font-size: 0.82rem; line-height: 1.5; color: var(--ink-soft); }
+.climb-step { display: block; font-family: var(--font-sans); font-size: 0.95rem; font-weight: 700; color: var(--ink); }
+.climb { position: relative; display: block; width: 100%; aspect-ratio: 68 / 62; padding: 0; border: 0; background: none; cursor: pointer; }
+.climb:focus-visible { outline-offset: 8px; border-radius: 4px; }
+.climb img { position: absolute; image-rendering: pixelated; }
+.climb-bg { inset: 0; width: 100%; height: 100%; }
+.climb-hiker { width: 14.706%; height: 22.581%; left: calc((2 + var(--bar) * 12) / 68 * 100%); top: calc((var(--top) - 14) / 62 * 100%); }
+.climb[data-step="0"] { --bar: 0; --top: 52; }
+.climb[data-step="1"] { --bar: 1; --top: 45; }
+.climb[data-step="2"] { --bar: 2; --top: 38; }
+.climb[data-step="3"] { --bar: 3; --top: 30; }
+.climb[data-step="4"] { --bar: 4; --top: 21; }
 @media (prefers-reduced-motion: no-preference) {
-  .print { transition: transform 260ms cubic-bezier(.3,.7,.3,1); }
-}
-@media (hover: hover) {
-  .prints:hover .print[data-pos="0"] { --r: -4deg; --y: -3%; }
-  .prints:hover .print[data-pos="1"] { --r: 8deg; --x: 7%; }
-  .prints:hover .print[data-pos="2"] { --r: -11deg; --x: -7%; }
+  .climb-hiker { transition: left 260ms steps(5), top 260ms cubic-bezier(.2,1.7,.5,1); } /* overshoots the bar, then lands */
 }
 /* Phones: one column, with the photo between the intro and the buttons */
 @media (max-width: 760px) {
@@ -1045,3 +1021,9 @@ body:has(.gallery[open]) { overflow: hidden; }
 }
 
 .see-also { margin: 28px 0 0; font-size: 0.92rem; color: var(--ink-soft); }
+
+/* ---------- About: footnotes ---------- */
+.footnotes { margin: 26px 0 0; padding-left: 22px; font-size: 0.8rem; line-height: 1.7; font-style: italic; color: var(--ink-soft); }
+.footnotes li + li { margin-top: 4px; }
+.footnotes svg { vertical-align: middle; margin-left: 6px; }
+sup { font-size: 0.7em; line-height: 0; }
