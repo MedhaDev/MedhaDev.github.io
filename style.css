@@ -209,8 +209,8 @@ main { flex: 1; }
 .section-label {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 2rem;
-  margin-bottom: 8px;
+  font-size: 1.15rem;
+  margin: 0 0 12px;
 }
 .section-sub {
   color: var(--ink-soft);
@@ -355,20 +355,12 @@ main .wrap { padding-top: 32px; padding-bottom: 60px; }
 }
 .home-buttons { margin-top: 26px; }
 .section-block { margin-top: 88px; }
-.section-block h2 {
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-transform: none;
-  color: var(--ink-soft);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  margin-bottom: 4px;
-}
+.section-block h2 { font-size: 1.15rem; margin-bottom: 12px; }
 
 /* ---------- Contact row list ---------- */
 .contact-list {
   margin-top: 16px;
-  border-top: 1px dotted rgba(26,25,25,0.3);
+  border-top: 1px solid var(--line);
   display: flex;
   flex-direction: column;
 }
@@ -377,7 +369,7 @@ main .wrap { padding-top: 32px; padding-bottom: 60px; }
   align-items: flex-start;
   gap: 16px;
   padding: 20px 0;
-  border-bottom: 1px dotted rgba(26,25,25,0.3);
+  border-bottom: 1px solid var(--line);
   text-decoration: none;
   color: var(--ink);
   font-family: var(--font-mono);
@@ -474,49 +466,6 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
 /* Respect people who turn off animations in their OS settings */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-}
-
-
-/* ---------- Cursor-follow preview (image thumbnail + label, follows mouse on hover) ---------- */
-.cursor-tooltip {
-  position: fixed;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  opacity: 0;
-  transform: translate(-50%, -50%);
-  z-index: 999;
-  transition: opacity 0.2s ease;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.cursor-tooltip.visible { opacity: 1; }
-.cursor-tooltip-img {
-  width: 220px;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 4px;
-  border: 1px solid rgba(26,25,25,0.15);
-  box-shadow: 0 8px 24px rgba(26,25,25,0.18);
-  display: none;
-}
-.cursor-tooltip-img.has-src { display: block; }
-.cursor-tooltip-label {
-  margin-top: 8px;
-  background: var(--ink);
-  color: #f2ecd6;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  padding: 5px 12px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-/* No cursor on touch devices, so this hover-only preview never gets a
-   chance to disappear on its own the way it does with a mouse — hide it
-   outright wherever there's no hover capability. */
-@media (hover: none) {
-  .cursor-tooltip { display: none !important; }
 }
 
 
@@ -779,10 +728,7 @@ body:has(.gallery[open]) { overflow: hidden; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 18px;
-  box-sizing: border-box;
-  border: 1px solid rgba(26,25,25,0.25);
-  border-radius: 999px;
+  padding: 12px 6px;   /* plain text on purpose: a border made it look clickable */
   font-family: var(--font-mono);
   font-size: 0.88rem;
   color: var(--ink-soft);
@@ -1027,3 +973,20 @@ body:has(.gallery[open]) { overflow: hidden; }
 .footnotes li + li { margin-top: 4px; }
 .footnotes svg { vertical-align: middle; margin-left: 6px; }
 sup { font-size: 0.7em; line-height: 0; }
+
+/* ---------- Skills: one line per area ---------- */
+.skills { margin: 0; border-top: 1px solid var(--line); }
+.skills > div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.skills dt { font-family: var(--font-sans); font-weight: 600; font-size: 0.95rem; line-height: 1.5; }
+.skills dd { margin: 0; font-size: 0.88rem; line-height: 1.75; color: var(--ink-soft); }
+@media (max-width: 640px) { .skills > div { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Case studies: next project ---------- */
+.cs-next { display: flex; align-items: baseline; gap: 16px; margin-top: 56px; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-decoration: none; }
+.cs-next span:first-child { font-size: 0.82rem; color: var(--ink-soft); white-space: nowrap; }
+.cs-next strong { flex: 1; font-family: var(--font-sans); font-size: 1.05rem; line-height: 1.35; }
+@media (hover: hover) {
+  .cs-next:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+  .cs-next:hover .item-arrow { color: var(--ink); transform: translateX(3px); }
+}
+@media (max-width: 560px) { .cs-next { flex-wrap: wrap; gap: 4px 12px; } .cs-next span:first-child { flex-basis: 100%; } }
