@@ -980,3 +980,14 @@ sup { font-size: 0.7em; line-height: 0; }
 
 .contact-intro { max-width: 620px; margin: 0 0 20px; font-size: 0.95rem; line-height: 1.75; color: var(--ink-soft); }
 .about-community { margin-top: 72px; }
+
+/* ---------- Dashboards case study: what each release covers ---------- */
+.cal { max-width: 760px; margin: 0 0 40px; }
+.cal figcaption { font-family: var(--font-sans); font-weight: 600; font-size: 0.95rem; margin-bottom: 14px; }
+.cal-row { display: grid; grid-template-columns: 230px minmax(0,1fr); gap: 8px 24px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.cal-name strong { display: block; font-family: var(--font-sans); font-weight: 600; font-size: 0.92rem; line-height: 1.4; }
+.cal-name span { display: block; font-size: 0.76rem; line-height: 1.5; color: var(--ink-soft); }
+.cal-track { display: grid; grid-template-columns: repeat(16, minmax(0,1fr)); row-gap: 3px; }
+.cal-bar { height: 9px; margin-right: 2px; background: var(--ink); border-radius: 4px 2px 4px 3px / 3px 4px 2px 4px; }
+.cal-years { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); font-size: 0.72rem; color: var(--ink-soft); }
+@media (max-width: 640px) { .cal-row { grid-template-columns: minmax(0,1fr); } .cal-axis > div:first-child { display: none; } }
